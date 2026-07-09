@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte interpretativo PP0131, ENDES, HIS y MEF</title>
+  <style>
+    :root {
+      --ink: #201b16;
+      --muted: #675f56;
+      --line: #ddd5ca;
+      --paper: #fbf7f1;
+      --panel: #fffdf9;
+      --accent: #0f6f78;
+      --accent-2: #8b4d2e;
+      --good: #1f7a55;
+      --warn: #9a5b00;
+      --soft: #f1e7d9;
+      --soft-blue: #e9f2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(180deg, #2b2119 0%, #443224 100%);
+      color: #fff7ec;
+      padding: 40px 28px 30px;
+      border-bottom: 1px solid #6b523f;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #dbcbb7;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 18px 0 0;
+      color: #efe2d0;
+      font-size: 18px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(251, 247, 241, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    main {
+      padding: 28px 0 60px;
+    }
+
+    section {
+      margin: 0 0 28px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel,
+    .finding,
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .finding {
+      border-left: 5px solid var(--accent);
+    }
+
+    .finding.warn {
+      border-left-color: var(--warn);
+    }
+
+    .finding.good {
+      border-left-color: var(--good);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font-size: 28px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      color: #155b62;
+      font-weight: 700;
+      font-size: 13px;
+      margin: 0 6px 8px 0;
+    }
+
+    .tag.warn {
+      background: #fff0d6;
+      color: #7a4800;
+    }
+
+    .tag.good {
+      background: #e4f3eb;
+      color: #17633f;
+    }
+
+    figure {
+      margin: 14px 0 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .note {
+      background: var(--soft);
+      border: 1px solid #ddcdb8;
+      border-radius: 8px;
+      padding: 14px;
+      color: #40352b;
+    }
+
+    .note.graph-reading {
+      margin-top: 12px;
+    }
+
+    .note.graph-reading p:last-child {
+      margin-bottom: 0;
+    }
+
+    .plain-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .plain-list li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #efe4d5;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f2eadf;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .callout-title {
+      margin: 0 0 8px;
+      font-weight: 800;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 30px 20px 24px;
+      }
+
+      .wrap {
+        width: min(100% - 28px, 1180px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Reporte interpretativo · 2026-07-09</p>
+      <h1>Inversión MEF, brecha ENDES y registros HIS en depresión</h1>
+      <p class="subtitle">Lectura sencilla del panel región-año 2015-2025 para el PP0131, producto 3000700. El reporte distingue resultados, explicaciones posibles y límites para no presentar una asociación como si fuera una causa comprobada.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Secciones del reporte">
+    <div class="wrap">
+      <a href="#resumen">Resumen</a>
+      <a href="#variables">Variables</a>
+      <a href="#como-leer">Cómo leer</a>
+      <a href="#datos">Datos</a>
+      <a href="#devengado">Devengado</a>
+      <a href="#atlas">Atlas regional</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#afect-inician">AFECT HIS</a>
+      <a href="#modern-did">DiD moderno</a>
+      <a href="#rezagos">Rezagos</a>
+      <a href="#sensibilidad">Sensibilidad</a>
+      <a href="#conclusion">Conclusión</a>
+      <a href="#archivos">Archivos</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="resumen">
+      <h2>Resumen ejecutivo</h2>
+      <div class="grid three">
+        <div class="metric">
+          <strong>25</strong>
+          <span>regiones en el panel principal.</span>
+        </div>
+        <div class="metric">
+          <strong>2015-2025</strong>
+          <span>período ENDES y MEF usado para el análisis poblacional.</span>
+        </div>
+        <div class="metric">
+          <strong>2021-2025</strong>
+          <span>ventana disponible para HIS DEP PAQ.</span>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="finding good">
+          <p class="callout-title">Resultado principal</p>
+          <p>Cuando se analiza por separado el presupuesto de 1 o 2 años antes, las regiones con mayor ejecución MEF por caso estimado tienden a mostrar una menor brecha ENDES. Los modelos más exigentes no confirman que esta relación sea causal.</p>
+        </div>
+        <div class="finding warn">
+          <p class="callout-title">Límite principal</p>
+          <p>Este estudio observa datos regionales ya existentes; no asigna el presupuesto al azar. Otros cambios de cada región o gestión pueden explicar parte de la relación observada.</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <p class="callout-title">Frase defendible</p>
+        <p>Se observó una asociación entre mayor ejecución MEF por caso estimado y mejores resultados ENDES posteriores, sobre todo al evaluar por separado el MEF de 1 o 2 años antes. HIS no mostró un resultado suficientemente preciso y el DiD moderno no confirmó un efecto causal.</p>
+      </div>
+    </section>
+
+    <section id="variables">
+      <h2>Variables y aproximaciones usadas</h2>
+      <div class="finding warn">
+        <p class="callout-title">Advertencia metodológica importante</p>
+        <p>La variable MEF no indica cuánto dinero recibió cada subproducto clínico. Mide el devengado total del producto presupuestal 3000700: <strong>Personas con trastornos afectivos y de ansiedad tratadas oportunamente</strong>.</p>
+        <p>Por eso, el análisis usa una aproximación del esfuerzo presupuestal regional. No mide el gasto específico de cada componente clínico ni el dinero recibido por cada paciente.</p>
+      </div>
+
+      <table style="margin-top:16px">
+        <thead>
+          <tr>
+            <th>Variable o aproximación</th>
+            <th>Qué mide</th>
+            <th>Para qué se usa</th>
+            <th>Límite principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>region-year</code></td>
+            <td>Unidad de análisis: una región observada durante un año.</td>
+            <td>Base de todos los modelos y gráficos principales.</td>
+            <td>No permite seguir a personas individuales ni sus trayectorias clínicas.</td>
+          </tr>
+          <tr>
+            <td><code>mef_devengado_const_2025</code></td>
+            <td>Devengado MEF del producto 3000700 en soles constantes 2025.</td>
+            <td>Monto presupuestal total ejecutado.</td>
+            <td>Es un producto agregado; no separa subproductos clínicos ni actividades internas de atención.</td>
+          </tr>
+          <tr>
+            <td><code>mef_devengado_const_2025_per_need_case</code></td>
+            <td>Devengado 3000700 dividido entre casos estimados con necesidad ENDES.</td>
+            <td>Aproxima cuánto presupuesto existe frente a la necesidad estimada de cada región.</td>
+            <td>Depende de la estimación ENDES y no demuestra cuánto se asignó realmente a cada paciente.</td>
+          </tr>
+          <tr>
+            <td><code>mef_log_devengado_const_2025_per_need_case</code></td>
+            <td>Transformación logarítmica del MEF por caso estimado.</td>
+            <td>Modelo continuo y modelos con rezago.</td>
+            <td>Reduce la influencia de valores extremos, pero hace que la unidad sea menos intuitiva.</td>
+          </tr>
+          <tr>
+            <td><code>treatment_gap_cases</code></td>
+            <td>Porcentaje de personas con síntomas depresivos y dificultades para su vida diaria que no informan haber recibido tratamiento.</td>
+            <td>Resultado poblacional principal.</td>
+            <td>Es un autorreporte poblacional, no un registro clínico ni un diagnóstico médico confirmado.</td>
+          </tr>
+          <tr>
+            <td><code>treatment_coverage_cases</code></td>
+            <td>Porcentaje ENDES que informa haber recibido tratamiento entre las personas con necesidad estimada.</td>
+            <td>Es el complemento exacto de la brecha: cobertura = 100% menos brecha.</td>
+            <td>No es una confirmación independiente ni equivale a cobertura presupuestal o cobertura real del PP.</td>
+          </tr>
+          <tr>
+            <td><code>minsa_package_gap_pct</code></td>
+            <td>Porcentaje de personas registradas con diagnóstico de depresión que no tienen el paquete DEP PAQ registrado en HIS.</td>
+            <td>Resultado operativo secundario para 2021-2025.</td>
+            <td>No mide a la población general y depende de la calidad del registro HIS.</td>
+          </tr>
+          <tr>
+            <td><code>minsa_package_coverage_pct</code></td>
+            <td>Porcentaje administrativo HIS con el paquete DEP PAQ registrado.</td>
+            <td>Es el complemento exacto de la brecha HIS en los archivos internos.</td>
+            <td>No equivale a acceso poblacional ni confirma que el tratamiento se haya completado.</td>
+          </tr>
+          <tr>
+            <td><code>affect_start_coverage_pct</code> / <code>affect_start_gap_pct</code></td>
+            <td>Porcentaje HIS de personas diagnosticadas con trastornos afectivos, ansiedad o conducta suicida que inician tratamiento, y el porcentaje que no lo inicia.</td>
+            <td>Resultado HIS secundario del paso entre diagnóstico e inicio de tratamiento.</td>
+            <td>No mide solo depresión. Combina depresión, ansiedad y conducta suicida, y depende de la calidad del registro HIS.</td>
+          </tr>
+          <tr>
+            <td><code>affect_start_vs_endes_need_pct</code></td>
+            <td>Personas AFECT que inician tratamiento divididas entre casos estimados con necesidad ENDES/INEI.</td>
+            <td>Razón operativa entre inicios de tratamiento registrados y necesidad poblacional estimada.</td>
+            <td>El numerador HIS es más amplio que la depresión ENDES; por eso no debe llamarse cobertura específica de depresión.</td>
+          </tr>
+          <tr>
+            <td><code>csmc_per_100k_15plus</code></td>
+            <td>CSMC activos por 100 mil habitantes de 15 años o más.</td>
+            <td>Contexto de oferta regional.</td>
+            <td>No mide la disponibilidad real de personal, la calidad, los cupos ni la continuidad terapéutica.</td>
+          </tr>
+          <tr>
+            <td><code>estimated_need_cases</code></td>
+            <td>Casos con necesidad estimada, calculados con ENDES e INEI.</td>
+            <td>Denominador para MEF por caso estimado y ponderaciones.</td>
+            <td>Es una estimación, no un conteo directo; hereda la incertidumbre de ENDES y de la población INEI.</td>
+          </tr>
+          <tr>
+            <td><code>strict_2021_delta_p67</code></td>
+            <td>Aumento alto de MEF por caso estimado al comparar 2015-2019 con 2021-2025, usando el corte p67.</td>
+            <td>Corte principal del DiD binario.</td>
+            <td>Es un umbral creado para este análisis, no una regla oficial de política pública.</td>
+          </tr>
+          <tr>
+            <td><code>p67_first_cross</code> / <code>p75_first_cross</code></td>
+            <td>Primer año en que una región cruza el umbral anual p67 o p75 de MEF por caso estimado.</td>
+            <td>Estudios de eventos p67 y p75.</td>
+            <td>Define el grupo tratado según un cruce presupuestal; no observa directamente la implementación clínica.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="margin-top:16px">
+        <p class="callout-title">Forma correcta de nombrar la variable MEF</p>
+        <p>Usar: <strong>ejecución presupuestal regional del producto 3000700, ajustada por necesidad estimada</strong>.</p>
+        <p>No usar: <strong>presupuesto por subproducto clínico</strong>, <strong>presupuesto recibido por paciente</strong> o <strong>gasto específico en cada componente del tratamiento</strong>.</p>
+      </div>
+    </section>
+
+    <section id="como-leer">
+      <h2>Cómo leer los resultados</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Brecha y cobertura</h3>
+          <p><span class="tag warn">Brecha</span> Es el porcentaje de casos que no informan haber recibido tratamiento. Una brecha menor es un resultado favorable.</p>
+          <p><span class="tag good">Cobertura</span> Es el porcentaje de casos que sí informan haber recibido tratamiento. Una cobertura mayor es favorable.</p>
+          <p>Por eso, en los modelos un valor negativo favorece una menor brecha y un valor positivo favorece una mayor cobertura.</p>
+        </div>
+        <div class="panel">
+          <h3>IC95% y p-valor</h3>
+          <p><strong>pp</strong> significa puntos porcentuales.</p>
+          <p>El punto muestra la estimación central. La barra muestra el intervalo de confianza de 95%, es decir, el rango compatible con los datos y el modelo.</p>
+          <p>Si la barra cruza 0, los datos también son compatibles con que no exista una diferencia clara. Si no cruza 0, la estimación es más precisa.</p>
+          <p>El p-valor ayuda a medir la compatibilidad con ausencia de diferencia bajo el modelo usado. No indica la importancia del resultado ni prueba que sea causal.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>ENDES e HIS no miden lo mismo</h3>
+        <p>ENDES pregunta por tratamiento en la población general entre personas con síntomas depresivos y dificultades para su vida diaria.</p>
+        <p>HIS DEP PAQ registra el paquete terapéutico entre personas atendidas con diagnóstico de depresión en los servicios de salud.</p>
+        <p>Si ENDES e HIS muestran resultados diferentes, no existe una contradicción automática. Miden poblaciones, registros y procesos distintos.</p>
+      </div>
+    </section>
+
+    <section id="datos">
+      <h2>Datos disponibles</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Panel región-año</h3>
+          <ul class="plain-list">
+            <li>275 filas: 25 regiones por 11 años.</li>
+            <li>ENDES y MEF: 2015-2025.</li>
+            <li>HIS DEP PAQ: 125 filas, 25 regiones por 5 años.</li>
+            <li>La serie CSMC cubre 2015-2025, aunque algunos centros no tienen una fecha de apertura precisa.</li>
+            <li>Faltante crítico MEF: 1 fila.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Tendencias nacionales</h3>
+          <ul class="plain-list">
+            <li>Brecha ENDES nacional ponderada: 89.8% en 2015 y 85.0% en 2025.</li>
+            <li>CSMC activos: 20 en 2015 y 293 en 2025.</li>
+            <li>HIS DEP PAQ nacional: 3.8% en 2021 y 37.0% en 2025.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <img src="data/diagnostics/figures/national_trajectories.png" alt="Trayectorias nacionales del panel">
+        <figcaption>El gráfico muestra el contexto nacional: aumentan los CSMC y los registros del paquete HIS, mientras la brecha poblacional ENDES disminuye poco.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> aumentan los CSMC y el registro HIS DEP PAQ, pero la brecha poblacional ENDES baja poco: 89.8% en 2015 y 85.0% en 2025.</p>
+        <p><strong>Lectura:</strong> los servicios y registros administrativos crecen más rápido que el cambio informado por la población. ENDES e HIS deben analizarse por separado porque no miden el mismo resultado.</p>
+      </div>
+    </section>
+
+    <section id="devengado">
+      <h2>MEF devengado por región y año</h2>
+      <div class="finding">
+        <p class="callout-title">Lectura operativa</p>
+        <p>El primer mapa de calor muestra el devengado total del producto 3000700 en soles constantes de 2025. El segundo divide ese monto entre los casos estimados ENDES/INEI para comparar el presupuesto frente a la necesidad de cada región.</p>
+      </div>
+
+      <figure>
+        <img src="data/diagnostics/figures/mef_devengado_region_year_heatmap.png" alt="Mapa de calor del MEF devengado por región y año">
+        <figcaption>Valores en millones de soles constantes de 2025. Lima domina la escala absoluta; por eso la comparación principal también usa MEF por caso estimado.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> el devengado total varía mucho entre regiones y Lima domina la escala visual. Las diferencias entre otras regiones se ven menos porque el gráfico muestra el volumen total, sin ajustarlo por necesidad.</p>
+        <p><strong>Lectura:</strong> este gráfico permite ver dónde se concentra el presupuesto total. No indica cuánto presupuesto existe frente a la necesidad; para eso se usa el MEF por caso estimado.</p>
+      </div>
+
+      <figure>
+        <img src="data/diagnostics/figures/mef_per_estimated_case_region_year_heatmap.png" alt="Mapa de calor del MEF devengado por caso estimado, región y año">
+        <figcaption>Valores en soles constantes de 2025 por caso estimado ENDES/INEI. Esta medida aproxima el presupuesto disponible frente a la necesidad poblacional estimada.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> al dividir el presupuesto entre los casos estimados, Lima deja de dominar. En 2025 los valores más altos son Moquegua (S/ 852), Ucayali (S/ 588) y Piura (S/ 452); los más bajos son Puno (S/ 44), La Libertad (S/ 45) y Áncash (S/ 54).</p>
+        <p><strong>Lectura:</strong> este gráfico es el más útil para comparar el esfuerzo presupuestal relativo entre regiones. Es una razón agregada y no el gasto real que recibió cada paciente.</p>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Devengado por denominador de paciente, 2025</h3>
+        <p>El mismo devengado del producto 3000700 puede dividirse entre dos denominadores. El denominador ENDES/INEI estima necesidad poblacional; el denominador HIS cuenta pacientes identificados en servicios.</p>
+        <div class="grid two" style="margin-top:16px">
+          <div class="metric">
+            <strong>S/ 120</strong>
+            <span>Perú: devengado por caso con necesidad estimada ENDES/INEI en 2025.</span>
+          </div>
+          <div class="metric">
+            <strong>S/ 5,932</strong>
+            <span>Perú: devengado por paciente identificado con diagnóstico de depresión en HIS en 2025.</span>
+          </div>
+        </div>
+        <table style="margin-top:16px">
+          <thead>
+            <tr>
+              <th>Denominador</th>
+              <th>Perú 2025</th>
+              <th>Región más alta</th>
+              <th>Región más baja</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Caso estimado ENDES/INEI</td>
+              <td>S/ 120 por caso estimado</td>
+              <td>Moquegua: S/ 852</td>
+              <td>Puno: S/ 44</td>
+            </tr>
+            <tr>
+              <td>Paciente identificado HIS</td>
+              <td>S/ 5,932 por paciente identificado</td>
+              <td>Piura: S/ 24,254</td>
+              <td>La Libertad: S/ 1,633</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:14px">
+          <p class="callout-title">Cómo leer esta diferencia</p>
+          <p>El valor por paciente identificado en HIS es mucho mayor porque HIS registra menos personas que las estimadas con necesidad en la población. No significa que cada paciente haya recibido ese monto; es una razón presupuestal agregada.</p>
+          <p>Para comparar regiones en el análisis principal se usa <strong>MEF por caso estimado ENDES/INEI</strong>, porque relaciona el presupuesto con la necesidad poblacional estimada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="atlas">
+      <h2>Atlas regional</h2>
+      <div class="panel">
+        <h3>Un gráfico por región</h3>
+        <p>El atlas regional muestra 25 gráficos, uno por región. Cada gráfico resume cuatro series: brecha ENDES, ejecución MEF por caso estimado, CSMC por 100 mil habitantes de 15 años o más y registro HIS DEP PAQ.</p>
+        <p><strong>Uso:</strong> permite observar cómo cambian la brecha, el presupuesto, los CSMC y el registro HIS dentro de cada región. Es descriptivo y no demuestra causalidad por sí solo.</p>
+        <p><a href="atlas_regional_pp0131_endes_his.html">Abrir atlas regional</a></p>
+      </div>
+    </section>
+
+    <section id="modelos">
+      <h2>Modelos principales</h2>
+
+      <div class="panel">
+        <h3>1. Modelo continuo MEF contra brecha ENDES</h3>
+        <p>Este modelo usa el MEF por caso estimado como un valor numérico, sin separar a las regiones en grupos. Compara cada región consigo misma y descuenta los cambios generales que afectaron a todas en un mismo año.</p>
+        <p><strong>Resultado:</strong> -0.33 pp; IC95% -1.26 a 0.59; p=0.463.</p>
+        <p><strong>Lectura:</strong> el modelo no detecta una asociación clara entre mayor MEF y menor brecha ENDES durante el mismo año.</p>
+        <figure>
+          <img src="data/models/figures/did_continuous_twfe_partial_residual.png" alt="Relación ajustada entre MEF y brecha ENDES">
+          <figcaption>El gráfico retira las diferencias promedio entre regiones y años. La pendiente va en dirección favorable, pero es pequeña e incierta.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> después de ajustar por región y año, la pendiente apunta hacia una menor brecha ENDES, pero la estimación es pequeña e imprecisa: -0.33 pp; IC95% -1.26 a 0.59; p=0.463.</p>
+          <p><strong>Lectura:</strong> el MEF del mismo año no muestra una relación clara con una menor brecha ENDES. Por eso, las secciones siguientes exploran si la relación aparece después.</p>
+        </div>
+        <figure>
+          <img src="data/diagnostics/figures/mef_vs_endes_gap_by_region.png" alt="MEF por caso estimado contra brecha ENDES por región">
+          <figcaption>Cada punto representa una región durante un año. El gráfico muestra la relación directa antes de realizar ajustes estadísticos.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> las trayectorias varían entre regiones. No aparece una relación directa y simple en la que cada aumento del MEF reduzca de inmediato la brecha ENDES.</p>
+          <p><strong>Lectura:</strong> el gráfico permite observar la dispersión regional, pero no separa el papel del MEF de otras diferencias entre regiones y años.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>2. DiD binario ENDES: comparación antes-después entre grupos</h3>
+        <p>Este análisis compara el cambio de la brecha en regiones con un aumento alto del MEF frente al cambio en regiones con un aumento menor. Se prueban varios puntos de corte para saber cuánto depende el resultado de la forma de crear los grupos.</p>
+        <p><strong>Resultado:</strong> los 12 modelos apuntan hacia una reducción de la brecha ENDES, con un rango de -3.35 a -1.49 pp. Cinco de 12 intervalos no cruzan 0. Sin embargo, los cortes producen solo cinco agrupaciones distintas y ningún resultado permanece claro al corregir por las múltiples comparaciones.</p>
+        <p><strong>Lectura:</strong> es un patrón exploratorio. Los grupos se definieron según el cambio presupuestal observado en el período posterior, no mediante una asignación previa o aleatoria.</p>
+        <figure>
+          <img src="data/models/figures/did_binary_cutoff_forest.png" alt="Gráfico de estimaciones DiD binarias para la brecha ENDES">
+          <figcaption>Los puntos a la izquierda de 0 indican una menor brecha estimada. Varios intervalos cruzan 0 y algunos cortes crean los mismos grupos.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> los 12 cortes evaluados apuntan hacia una reducción de la brecha ENDES, con estimaciones entre -3.35 y -1.49 pp. Cinco de 12 intervalos no cruzan 0 antes de ajustar por comparaciones múltiples.</p>
+          <p><strong>Lectura:</strong> la dirección se repite, pero las filas no representan 12 pruebas completamente independientes. Algunos cortes asignan exactamente las mismas regiones a cada grupo.</p>
+        </div>
+        <div class="note" style="margin-top:14px">
+          <p class="callout-title">¿Qué son el Grupo 1 y el Grupo 2?</p>
+          <p>En este gráfico, el <strong>Grupo 1</strong> reúne a las regiones con un aumento alto del MEF por caso estimado. El <strong>Grupo 2</strong> reúne a las regiones con un aumento menor y sirve como grupo de comparación.</p>
+          <p>Para el corte principal (<code>strict_2021_delta_p67</code>), el Grupo 1 tuvo un aumento igual o mayor a S/ 115.76 por caso estimado al comparar 2015-2019 con 2021-2025. El año 2020 se excluye.</p>
+          <ul class="plain-list">
+            <li><strong>Grupo 1, aumento alto:</strong> Amazonas, Apurímac, Loreto, Moquegua, Pasco, Piura, Tacna, Tumbes y Ucayali.</li>
+            <li><strong>Grupo 2, aumento menor:</strong> Áncash, Arequipa, Ayacucho, Cajamarca, Callao, Cusco, Huancavelica, Huánuco, Ica, Junín, La Libertad, Lambayeque, Lima, Madre de Dios, Puno y San Martín.</li>
+          </ul>
+          <p class="small">Nota: el gráfico prueba varios puntos de corte. Por eso, la asignación puede cambiar entre filas; esta lista corresponde al corte principal p67.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>2.5. Sensibilidad: DiD binario ENDES sin Lima</h3>
+        <p>Este análisis repite el Modelo 2 sin Lima. Mantiene los mismos cortes y grupos del modelo original; Callao permanece en la muestra.</p>
+        <p><strong>Resultado:</strong> en el corte principal <code>strict_2021_delta_p67</code>, el estimado cambia de -1.49 pp con Lima a -1.57 pp sin Lima. El IC95% sin Lima va de -4.81 a 1.67; p=0.326.</p>
+        <p><strong>Lectura:</strong> retirar Lima cambia poco la estimación central y mantiene la misma dirección. El intervalo sigue cruzando 0, por lo que no permite una conclusión causal.</p>
+        <figure>
+          <img src="data/models/figures/did_binary_cutoff_no_lima_forest.png" alt="Gráfico de estimaciones DiD binarias para la brecha ENDES sin Lima">
+          <figcaption>Los puntos a la izquierda de 0 indican una menor brecha estimada. La figura conserva los cortes originales y excluye Lima solo de la estimación.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> los 12 modelos sin Lima siguen apuntando hacia una reducción de la brecha ENDES, con un rango de -3.45 a -1.57 pp. Cinco de 12 intervalos no cruzan 0 antes de ajustar por comparaciones múltiples.</p>
+          <p><strong>Lectura:</strong> Lima no explica por sí sola la dirección observada. La prueba sigue siendo exploratoria por la imprecisión, la repetición de grupos y la forma retrospectiva de definirlos.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>3. Estudio de eventos: primer cruce del umbral p67</h3>
+        <p>Este gráfico compara los años anteriores y posteriores al momento en que una región cruza S/ 158.43 de MEF por caso estimado.</p>
+        <p><strong>Tendencias previas:</strong> no se detectaron diferencias claras antes del cruce, F(3,24)=0.46; p=0.713.</p>
+        <p><strong>Resultado:</strong> t=0 = -1.42 pp; p=0.630. t=+4 = -4.24 pp; p=0.065.</p>
+        <p><strong>Lectura:</strong> no aparece un cambio inmediato claro. El valor t=+4 agrupa los períodos de cuatro o más años después del cruce y apunta hacia una menor brecha, pero es impreciso. Los períodos intermedios no muestran una mejora ordenada.</p>
+        <figure>
+          <img src="data/models/figures/event_study_p67_first_cross.png" alt="Estudio de eventos del primer cruce p67 de MEF">
+          <figcaption>La referencia es t=-1. Los valores negativos indican una menor brecha ENDES respecto al año previo al cruce; t=+4 reúne cuatro o más años posteriores.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> no se detectan diferencias claras antes del cruce p67. El cambio inmediato es impreciso y la estimación más favorable aparece en el período agrupado t=+4.</p>
+          <p><strong>Lectura:</strong> la secuencia posterior al cruce no es uniforme. El gráfico no permite afirmar que el aumento del MEF haya causado una reducción tardía de la brecha.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>3.5. Estudio de eventos: primer cruce del umbral p75</h3>
+        <p>Este gráfico repite el análisis con un umbral más alto: S/ 178.61 de MEF por caso estimado. Identifica 13 regiones que cruzaron el umbral alguna vez y 12 que nunca lo cruzaron.</p>
+        <p><strong>Tendencias previas:</strong> no se detectaron diferencias claras antes del cruce, F(3,24)=0.89; p=0.459.</p>
+        <p><strong>Resultado:</strong> t=0 = -0.74 pp; p=0.806. t=+4 = -3.78 pp; p=0.092. En t=+1 aparece una estimación desfavorable de +4.24 pp; p=0.005.</p>
+        <p><strong>Lectura:</strong> el patrón no es gradual ni estable. El aumento desfavorable en t=+1 permanece como una señal importante, mientras el valor favorable agrupado en t=+4 es impreciso.</p>
+        <figure>
+          <img src="data/models/figures/event_study_p75_first_cross.png" alt="Estudio de eventos del primer cruce p75 de MEF">
+          <figcaption>La referencia es t=-1. Los valores negativos indican una menor brecha ENDES respecto al año previo al cruce; t=+4 reúne cuatro o más años posteriores.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> el p75 no muestra una mejora inmediata. En t=+1 la brecha estimada aumenta; en el período agrupado t=+4 disminuye, pero el intervalo todavía cruza 0.</p>
+          <p><strong>Lectura:</strong> como los resultados cambian de dirección según el tiempo transcurrido, este gráfico no respalda una relación causal simple entre cruzar el umbral y reducir la brecha.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>4. HIS como resultado operativo</h3>
+        <p>HIS solo está disponible para 2021-2025. Por eso, este análisis no puede usar el mismo período largo de ENDES.</p>
+        <p><strong>Resultado brecha HIS:</strong> corte principal -0.32 pp; IC95% -8.76 a 8.12; p=0.938. Ninguno de los 12 modelos tiene un intervalo que excluya 0.</p>
+        <p><strong>Lectura:</strong> estos cortes no muestran una relación HIS clara.</p>
+        <figure>
+          <img src="data/models/figures/his_did_binary_cutoff_forest.png" alt="Gráfico de estimaciones DiD binarias para la brecha HIS DEP PAQ">
+          <figcaption>Los intervalos son amplios. Esto indica poca precisión y no demuestra que la relación sea inexistente.</figcaption>
+        </figure>
+        <div class="note graph-reading">
+          <p class="callout-title">Interpretación del gráfico</p>
+          <p><strong>Resultado:</strong> el corte principal HIS estima -0.32 pp, con IC95% -8.76 a 8.12 y p=0.938. El rango total va de -2.04 a +5.02 pp y ningún intervalo excluye 0.</p>
+          <p><strong>Lectura:</strong> HIS no confirma un patrón operativo estable con estos cortes. El período corto, la variación del registro administrativo o una dinámica distinta de ENDES son explicaciones posibles, no demostradas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="afect-inician">
+      <h2>AFECT INICIAN: inicio de tratamiento registrado en HIS</h2>
+      <div class="finding warn">
+        <p class="callout-title">Lectura metodológica</p>
+        <p>Este subanálisis usa la hoja <code>AFECT INICIAN</code> como un resultado HIS secundario. Mide el paso entre el diagnóstico y el inicio de tratamiento. No mide solo depresión: combina trastornos afectivos, ansiedad y conducta suicida.</p>
+        <p>Lima se considera una sola región. Cuando existe un subtotal, se usa <code>LIMA METROPOLITANA + LIMA PROVINCIAS</code> y se excluyen las DIRIS para no contar a las mismas personas dos veces.</p>
+      </div>
+
+      <div class="grid three" style="margin-top:16px">
+        <div class="metric">
+          <strong>36.9%</strong>
+          <span>Perú 2025: personas diagnosticadas en AFECT que inician tratamiento.</span>
+        </div>
+        <div class="metric">
+          <strong>S/ 664</strong>
+          <span>Perú 2025: devengado 3000700 por persona diagnosticada en AFECT.</span>
+        </div>
+        <div class="metric">
+          <strong>S/ 1,796</strong>
+          <span>Perú 2025: devengado 3000700 por persona que inicia tratamiento.</span>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <p class="callout-title">Comparación con la necesidad estimada por ENDES/INEI</p>
+        <p>Al dividir las personas AFECT que inician tratamiento entre la necesidad poblacional estimada por ENDES/INEI, Perú llega a <strong>6.7%</strong> en 2025: 104,427 inicios AFECT sobre 1,559,590 casos estimados.</p>
+        <p>Esta cifra es una razón entre dos fuentes diferentes, no una cobertura específica de depresión. El numerador HIS incluye trastornos afectivos, ansiedad y conducta suicida, mientras el denominador ENDES corresponde a una necesidad poblacional estimada.</p>
+      </div>
+
+      <table style="margin-top:16px">
+        <thead>
+          <tr>
+            <th>Indicador 2025</th>
+            <th>Perú</th>
+            <th>Región más alta</th>
+            <th>Región más baja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inicio de tratamiento AFECT</td>
+            <td>36.9%: 104,427 de 282,676</td>
+            <td>La Libertad: 65.6%</td>
+            <td>Loreto: 20.5%</td>
+          </tr>
+          <tr>
+            <td>Inicio AFECT sobre necesidad ENDES/INEI</td>
+            <td>6.7%: 104,427 de 1,559,590</td>
+            <td>Moquegua: 54.7%</td>
+            <td>Puno: 2.8%</td>
+          </tr>
+          <tr>
+            <td>Devengado por diagnosticado AFECT</td>
+            <td>S/ 664</td>
+            <td>Tacna: S/ 2,938</td>
+            <td>La Libertad: S/ 345</td>
+          </tr>
+          <tr>
+            <td>Devengado por persona que inicia tratamiento</td>
+            <td>S/ 1,796</td>
+            <td>Piura: S/ 8,529</td>
+            <td>La Libertad: S/ 526</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="data/models/figures/afect_inician_national_trajectory.png" alt="Trayectoria nacional AFECT INICIAN">
+        <figcaption>Serie nacional 2018-2025. Aumenta el número de personas diagnosticadas, pero el porcentaje que inicia tratamiento cae después de 2020 y luego se recupera parcialmente.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> el inicio de tratamiento AFECT baja de 46.5% en 2018 a 36.9% en 2025. El denominador crece de 113,518 a 282,676 personas diagnosticadas.</p>
+        <p><strong>Lectura:</strong> se registran más personas diagnosticadas, pero la proporción que inicia tratamiento no crece al mismo ritmo. Esto es compatible con una dificultad entre diagnóstico e inicio de tratamiento, aunque el gráfico por sí solo no identifica la causa.</p>
+      </div>
+
+      <figure>
+        <img src="data/models/figures/afect_inician_region_heatmap.png" alt="Mapa de calor AFECT INICIAN por región y año">
+        <figcaption>Porcentaje de diagnosticados AFECT que inician tratamiento. Regiones ordenadas por valor 2025.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> existen diferencias amplias entre regiones. En 2025, La Libertad alcanza 65.6%, mientras Loreto queda en 20.5%.</p>
+        <p><strong>Lectura:</strong> AFECT INICIAN muestra diferencias regionales en el paso entre diagnóstico e inicio de tratamiento. Es un registro administrativo y no una medida de cobertura poblacional.</p>
+      </div>
+
+      <figure>
+        <img src="data/models/figures/afect_start_vs_endes_need_national_trajectory.png" alt="Inicio AFECT frente a necesidad nacional ENDES INEI">
+        <figcaption>El numerador HIS incluye personas con trastornos afectivos, ansiedad o conducta suicida que inician tratamiento. El denominador corresponde a casos estimados con ENDES/INEI.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> el inicio AFECT frente a necesidad ENDES/INEI sube de 4.2% en 2018 a 6.7% en 2025. El valor 2025 equivale a 104,427 inicios sobre 1,559,590 casos estimados.</p>
+        <p><strong>Lectura:</strong> aunque baja el porcentaje de diagnosticados AFECT que inicia tratamiento, el número de inicios aumenta frente a la necesidad poblacional estimada. La razón sigue siendo baja y no debe interpretarse como cobertura específica de depresión.</p>
+      </div>
+
+      <figure>
+        <img src="data/models/figures/afect_start_vs_endes_need_heatmap.png" alt="Mapa de calor del inicio AFECT sobre necesidad ENDES INEI por región y año">
+        <figcaption>Personas AFECT que inician tratamiento divididas entre casos estimados ENDES/INEI. Regiones ordenadas por valor 2025.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> en 2025, Moquegua muestra el mayor valor relativo (54.7%) y Puno el menor (2.8%). Lima queda en 4.4%.</p>
+        <p><strong>Lectura:</strong> el gráfico compara inicios AFECT con necesidad poblacional estimada. Los valores altos requieren cautela porque el numerador AFECT incluye más condiciones que la depresión medida por ENDES.</p>
+      </div>
+
+      <figure>
+        <img src="data/diagnostics/figures/mef_per_afect_diagnosed_region_year_heatmap.png" alt="Mapa de calor del MEF por persona diagnosticada en AFECT, región y año">
+        <figcaption>Producto 3000700 en soles constantes de 2025 dividido entre personas diagnosticadas en AFECT. Es una razón presupuestal agregada, no el gasto recibido por cada paciente.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> en 2025 el devengado por diagnosticado AFECT es mayor en Tacna (S/ 2,938) y Piura (S/ 2,144), y menor en La Libertad (S/ 345).</p>
+        <p><strong>Lectura:</strong> esta medida permite comparar el presupuesto con el número de personas diagnosticadas en cada región. Sigue siendo una razón agregada y no indica cuánto recibió cada paciente.</p>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div>
+          <figure>
+            <img src="data/models/figures/afect_inician_lag_mef_forest.png" alt="Gráfico de estimaciones del MEF rezagado contra AFECT INICIAN">
+            <figcaption>Modelos ajustados por región y año. Los resultados se expresan en puntos porcentuales por cambio en el logaritmo del MEF anterior.</figcaption>
+          </figure>
+          <div class="note graph-reading">
+            <p class="callout-title">Interpretación del gráfico</p>
+            <p><strong>Resultado:</strong> el MEF anterior no muestra una relación favorable precisa. Para el porcentaje que inicia tratamiento, lag 1 = -1.06 pp y lag 2 = -1.67 pp; ambos intervalos cruzan 0.</p>
+            <p><strong>Lectura:</strong> AFECT INICIAN no mejora claramente cuando aumenta el MEF rezagado. El registro administrativo, la mezcla de diagnósticos u otros procesos posteriores al diagnóstico podrían influir, pero este análisis no permite distinguirlos.</p>
+          </div>
+        </div>
+        <div>
+          <figure>
+            <img src="data/models/figures/afect_inician_did_binary_cutoff_forest.png" alt="Gráfico de estimaciones DiD binarias para AFECT INICIAN">
+            <figcaption>Resultado analizado: brecha de inicio de tratamiento. Los valores negativos indican una menor brecha estimada.</figcaption>
+          </figure>
+          <div class="note graph-reading">
+            <p class="callout-title">Interpretación del gráfico</p>
+            <p><strong>Resultado:</strong> el corte principal <code>affect_2021_delta_p67</code> estima -3.06 pp, con IC95% -14.53 a 8.41; p=0.587. Catorce de 18 modelos apuntan en dirección favorable, pero los intervalos son amplios.</p>
+            <p><strong>Lectura:</strong> varios cortes apuntan hacia una menor brecha, pero con poca precisión. Este subanálisis aporta una comparación operativa adicional y no una prueba causal independiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modern-did">
+      <h2>DiD moderno escalonado: comprobación más exigente</h2>
+      <div class="finding warn">
+        <p class="callout-title">Resultado que cambia la lectura</p>
+        <p>El método de Callaway-Sant'Anna no encuentra una diferencia promedio favorable y precisa para las regiones que cruzaron el umbral. Por eso, los resultados con rezagos se interpretan como una asociación temporal y no como una demostración causal.</p>
+      </div>
+
+      <table style="margin-top:16px">
+        <thead>
+          <tr>
+            <th>Estimador</th>
+            <th>Indicador</th>
+            <th>Diferencia promedio (ATT)</th>
+            <th>IC95%</th>
+            <th>p</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>p67 + regiones que aún no cruzaban el umbral</td>
+            <td>Cobertura ENDES</td>
+            <td>-0.11 pp</td>
+            <td>-4.19 a 3.96</td>
+            <td>0.957</td>
+          </tr>
+          <tr>
+            <td>p67 + regiones que aún no cruzaban el umbral</td>
+            <td>Brecha ENDES</td>
+            <td>+0.11 pp</td>
+            <td>-3.92 a 4.14</td>
+            <td>0.956</td>
+          </tr>
+          <tr>
+            <td>p75 + regiones que aún no cruzaban el umbral</td>
+            <td>Cobertura ENDES</td>
+            <td>-0.92 pp</td>
+            <td>-4.59 a 2.76</td>
+            <td>0.625</td>
+          </tr>
+          <tr>
+            <td>p67 + regiones que nunca cruzaron el umbral</td>
+            <td>Cobertura ENDES</td>
+            <td>-0.29 pp</td>
+            <td>-4.62 a 4.05</td>
+            <td>0.896</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid two" style="margin-top:16px">
+        <div>
+          <figure>
+            <img src="data/models/figures/modern_did_event_study.png" alt="Estudio de eventos Callaway-Sant'Anna para ENDES">
+            <figcaption>El estudio de eventos moderno no muestra un patrón favorable y preciso después del cruce del umbral.</figcaption>
+          </figure>
+          <div class="note graph-reading">
+            <p class="callout-title">Interpretación del gráfico</p>
+            <p><strong>Resultado:</strong> las estimaciones de cobertura ENDES después del cruce quedan alrededor de 0, con un rango de -2.98 a +2.12 pp. Las estimaciones anteriores al cruce también incluyen 0.</p>
+            <p><strong>Lectura:</strong> no aparece una mejora favorable y sostenida después del cruce. El gráfico tampoco prueba por sí solo que las regiones siguieran tendencias paralelas antes del cruce.</p>
+          </div>
+        </div>
+        <div>
+          <figure>
+            <img src="data/models/figures/modern_did_overall_forest.png" alt="Gráfico del efecto promedio estimado con Callaway-Sant'Anna">
+            <figcaption>Todos los ATT agregados cruzan cero con intervalos amplios.</figcaption>
+          </figure>
+          <div class="note graph-reading">
+            <p class="callout-title">Interpretación del gráfico</p>
+            <p><strong>Resultado:</strong> todas las diferencias promedio estimadas incluyen 0. La comparación principal p67 con regiones que aún no cruzaban el umbral da -0.11 pp para cobertura ENDES, con IC95% -4.19 a 3.96 y p=0.957.</p>
+            <p><strong>Lectura:</strong> esta es la comprobación más exigente del reporte. El DiD moderno no confirma un efecto causal preciso con esta forma de definir el grupo tratado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Lectura permitida</h3>
+        <ul class="plain-list">
+          <li>Los modelos que evalúan cada rezago por separado muestran una asociación temporal favorable.</li>
+          <li>El DiD moderno escalonado no confirma un efecto causal preciso con esta definición del grupo tratado.</li>
+          <li>Algunos grupos de regiones son pequeños; por eso no fue posible calcular de forma fiable una prueba global de tendencias previas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rezagos">
+      <h2>MEF de años anteriores: la asociación más visible</h2>
+      <div class="finding good">
+        <p class="callout-title">Lectura principal</p>
+        <p>Cuando se evalúa cada rezago por separado, el MEF de 1 o 2 años antes se asocia con mejores resultados ENDES. Esto no significa que ambos rezagos tengan efectos independientes ni que el MEF sea la causa.</p>
+      </div>
+
+      <table style="margin-top:16px">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>MEF de 1 año antes</th>
+            <th>MEF de 2 años antes</th>
+            <th>Lectura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cobertura ENDES</td>
+            <td>+1.66 pp; p=0.010</td>
+            <td>+1.47 pp; p=0.007</td>
+            <td>Asociación favorable en cada modelo por separado.</td>
+          </tr>
+          <tr>
+            <td>Brecha ENDES</td>
+            <td>-1.66 pp; p=0.010</td>
+            <td>-1.47 pp; p=0.007</td>
+            <td>Asociación favorable en cada modelo por separado.</td>
+          </tr>
+          <tr>
+            <td>Cobertura HIS</td>
+            <td>+2.55 pp; p=0.318</td>
+            <td>+5.14 pp; p=0.056</td>
+            <td>Dirección favorable, con precisión insuficiente.</td>
+          </tr>
+          <tr>
+            <td>Brecha HIS</td>
+            <td>-2.55 pp; p=0.318</td>
+            <td>-5.14 pp; p=0.056</td>
+            <td>Dirección favorable, pero el intervalo incluye 0.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="data/models/figures/lag_mef_forest.png" alt="Gráfico de estimaciones del MEF rezagado contra ENDES e HIS">
+        <figcaption>Los modelos separados de ENDES con MEF de 1 y 2 años antes son más precisos que los modelos HIS. Esta diferencia no demuestra un efecto causal tardío.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> en modelos separados, la cobertura ENDES muestra asociaciones favorables con el MEF anterior: lag 1 = +1.66 pp; p=0.010, y lag 2 = +1.47 pp; p=0.007. HIS apunta en dirección favorable, pero con menor precisión.</p>
+        <p><strong>Lectura:</strong> los MEF de 1 y 2 años antes están muy relacionados entre sí. Cuando ambos se incluyen juntos, ninguno muestra una asociación precisa. El patrón separado es compatible con una demora temporal, pero no identifica el mecanismo ni demuestra causalidad.</p>
+      </div>
+    </section>
+
+    <section id="sensibilidad">
+      <h2>Pruebas de estabilidad del resultado rezagado</h2>
+      <div class="finding good">
+        <p class="callout-title">RESULTADO DE ESTABILIDAD</p>
+        <p>La dirección favorable de ENDES se mantiene en varias modificaciones de la muestra y del modelo. Sin embargo, no todas las estimaciones son precisas y las pruebas que ponderan por precisión o añaden tendencias propias de cada región no muestran una relación clara.</p>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="metric">
+          <strong>6/6</strong>
+          <span>pruebas convencionales con dirección favorable para la cobertura ENDES con MEF de 1 y 2 años antes.</span>
+        </div>
+        <div class="metric">
+          <strong>25/25</strong>
+          <span>exclusiones de una región a la vez mantienen la dirección favorable; esto no significa que todas sean estadísticamente precisas.</span>
+        </div>
+      </div>
+
+      <figure>
+        <img src="data/models/figures/lag_mef_sensitivity_forest.png" alt="Gráfico de pruebas de estabilidad del MEF rezagado contra ENDES">
+        <figcaption>Estas pruebas evalúan si la dirección cambia al modificar el análisis. No demuestran causalidad.</figcaption>
+      </figure>
+      <div class="note graph-reading">
+        <p class="callout-title">Interpretación del gráfico</p>
+        <p><strong>Resultado:</strong> la asociación favorable de ENDES mantiene la misma dirección en 6/6 pruebas convencionales para lag 1 y lag 2, y en 25/25 análisis que retiran una región cada vez.</p>
+        <p><strong>Lectura:</strong> la dirección no parece depender de una sola región. Aun así, las comprobaciones más exigentes pierden precisión, por lo que la estabilidad de la dirección no equivale a un efecto causal confirmado.</p>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <h2>Conclusión interpretativa</h2>
+      <div class="grid two">
+        <div class="finding good">
+          <p class="callout-title">RESULTADO OBSERVADO</p>
+          <p>En modelos que evalúan cada rezago por separado, un mayor MEF por caso estimado se asocia con mejores indicadores ENDES posteriores. La asociación pierde precisión en modelos más exigentes.</p>
+        </div>
+        <div class="finding warn">
+          <p class="callout-title">HIPÓTESIS</p>
+          <p>El presupuesto podría tardar en convertirse en oferta, atención efectiva y tratamiento informado por la población. Es una explicación posible, pero este análisis no la comprueba y el DiD moderno no confirma un efecto causal preciso.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Qué no se debe decir</h3>
+        <ul class="plain-list">
+          <li>No decir: "el MEF causó la reducción de la brecha".</li>
+          <li>No decir: "HIS contradice ENDES". Miden universos diferentes.</li>
+          <li>No decir: "el efecto es inmediato". El modelo del mismo año no muestra una relación clara.</li>
+          <li>No decir: "el DiD moderno confirma el efecto". No lo confirma.</li>
+        </ul>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>Qué sí se puede decir</h3>
+        <ul class="plain-list">
+          <li>En modelos separados, el MEF de años anteriores se asocia con mejores indicadores ENDES posteriores.</li>
+          <li>La asociación no es precisa cuando ambos rezagos se incluyen juntos o cuando se aplican algunas comprobaciones más exigentes.</li>
+          <li>El DiD moderno escalonado no confirma un efecto causal preciso.</li>
+          <li>HIS apunta en una dirección compatible en algunos modelos, pero sus resultados son imprecisos y cubren un período corto.</li>
+          <li>Para un artículo científico, estos resultados deben presentarse como exploratorios y con una definición más sólida de la exposición presupuestal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="archivos">
+      <h2>Archivos de trazabilidad</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data/derived/panel_region_year.csv</code></td>
+            <td>Panel principal región-año.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/did_model_summary.md</code></td>
+            <td>Resumen de modelos DiD ENDES.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/did_binary_cutoff_no_lima_summary.md</code></td>
+            <td>Resumen del Modelo 2.5: DiD binario ENDES sin Lima, conservando cortes originales.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/did_binary_cutoff_no_lima_results.csv</code></td>
+            <td>Resultados completos de los 12 cortes binarios ENDES sin Lima.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/event_study_p67_summary.md</code></td>
+            <td>Resumen del estudio de eventos p67.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/event_study_p75_summary.md</code></td>
+            <td>Resumen del estudio de eventos p75 agregado como Modelo 3.5.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/his_did_binary_cutoff_summary.md</code></td>
+            <td>Resumen del subanálisis HIS binario.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/lag_mef_summary.md</code></td>
+            <td>Resumen del análisis de MEF rezagado.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/lag_mef_sensitivity_summary.md</code></td>
+            <td>Pruebas internas de estabilidad del análisis de MEF rezagado.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/modern_did_endes_summary.md</code></td>
+            <td>Resumen del DiD moderno escalonado Callaway-Sant'Anna.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/figures/mef_devengado_region_year_heatmap.png</code></td>
+            <td>Gráfico de MEF devengado constante de 2025 por región y año.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/figures/mef_per_estimated_case_region_year_heatmap.png</code></td>
+            <td>Gráfico de MEF devengado constante de 2025 por caso estimado ENDES/INEI, región y año.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/mef_per_estimated_case_region_year_heatmap_data.csv</code></td>
+            <td>Tabla región-año usada para el mapa de calor de MEF por caso estimado.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/mef_per_patient_denominator_summary_2025.md</code></td>
+            <td>Resumen 2025 de devengado por caso estimado ENDES/INEI y por paciente identificado HIS.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/mef_per_patient_denominator_region_year.csv</code></td>
+            <td>Tabla región-año con devengado por denominador poblacional ENDES/INEI y denominador HIS.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/figures/mef_vs_endes_gap_by_region.png</code></td>
+            <td>Gráfico exploratorio del MEF por caso estimado contra la brecha ENDES por región.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/did_binary_cutoff_no_lima_forest.png</code></td>
+            <td>Gráfico de estimaciones del Modelo 2.5: DiD binario ENDES sin Lima.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/event_study_p75_first_cross.png</code></td>
+            <td>Estudio de eventos del Modelo 3.5: primer cruce p75 de MEF por caso estimado.</td>
+          </tr>
+          <tr>
+            <td><code>data/minsa_his/minsa_his_afect_inician_region_year_2018_2025.csv</code></td>
+            <td>Tabla HIS AFECT INICIAN con Lima considerada como una sola región.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/afect_inician_panel_region_year_2018_2025.csv</code></td>
+            <td>Panel analítico AFECT INICIAN enlazado con MEF, ENDES/INEI y variables de devengado.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/afect_inician_devengado_summary_2025.csv</code></td>
+            <td>Resumen 2025 de devengado por diagnosticado AFECT y por persona que inicia tratamiento.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/afect_inician_summary.md</code></td>
+            <td>Resumen interpretativo del subanálisis AFECT INICIAN.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_inician_national_trajectory.png</code></td>
+            <td>Trayectoria nacional AFECT INICIAN 2018-2025.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_inician_region_heatmap.png</code></td>
+            <td>Mapa de calor regional AFECT INICIAN 2018-2025.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_start_vs_endes_need_national_trajectory.png</code></td>
+            <td>Trayectoria nacional de inicio AFECT frente a necesidad ENDES/INEI.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_start_vs_endes_need_heatmap.png</code></td>
+            <td>Mapa de calor regional del inicio AFECT frente a necesidad ENDES/INEI.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/figures/mef_per_afect_diagnosed_region_year_heatmap.png</code></td>
+            <td>Mapa de calor del MEF devengado por persona diagnosticada en AFECT.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_inician_lag_mef_forest.png</code></td>
+            <td>Gráfico de estimaciones del MEF rezagado contra AFECT INICIAN.</td>
+          </tr>
+          <tr>
+            <td><code>data/models/figures/afect_inician_did_binary_cutoff_forest.png</code></td>
+            <td>Gráfico de estimaciones DiD binarias de AFECT INICIAN por cortes MEF.</td>
+          </tr>
+          <tr>
+            <td><code>data/diagnostics/figures/regional_atlas/regional_atlas_manifest.csv</code></td>
+            <td>Índice de los 25 gráficos regionales incluidos en el atlas.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:14px">Reporte creado localmente. No usa datos externos ni modifica las bases originales.</p>
+    </section>
+  </main>
+</body>
+</html>

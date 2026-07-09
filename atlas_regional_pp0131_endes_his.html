@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas regional PP0131, ENDES, HIS y CSMC</title>
+  <style>
+    :root { --ink:#201b16; --muted:#675f56; --line:#ddd5ca; --paper:#fbf7f1; --panel:#fffdf9; --accent:#0f6f78; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; line-height:1.55; }
+    header { background:#2b2119; color:#fff7ec; padding:34px 24px; }
+    .wrap { width:min(1180px, calc(100% - 36px)); margin:0 auto; }
+    h1 { margin:0; font-size:clamp(30px,4vw,48px); line-height:1.08; letter-spacing:0; }
+    .sub { color:#eadcc9; max-width:920px; font-size:18px; margin:12px 0 0; }
+    nav { position:sticky; top:0; z-index:5; background:rgba(251,247,241,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(10px); }
+    nav .wrap { display:flex; gap:8px; overflow-x:auto; padding:10px 0; }
+    nav a { flex:0 0 auto; text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:14px; }
+    main { padding:24px 0 60px; }
+    .note, .region-card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; margin-bottom:18px; }
+    .note { border-left:5px solid var(--accent); }
+    h2 { font-size:26px; margin:0 0 14px; }
+    h3 { font-size:22px; margin:0 0 8px; }
+    p { margin:0 0 12px; color:var(--muted); }
+    img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:white; }
+    .toplink { display:inline-block; margin-top:10px; color:var(--accent); font-weight:700; }
+    @media (max-width:700px) { .wrap { width:min(100% - 24px, 1180px); } header { padding:28px 18px; } }
+  </style>
+</head>
+<body>
+  <header id="top"><div class="wrap"><h1>Atlas regional PP0131, ENDES, HIS y CSMC</h1><p class="sub">Un grafico por region. Cada grafico muestra brecha ENDES, inversion MEF por caso estimado, oferta CSMC y cobertura HIS DEP PAQ.</p></div></header>
+  <nav><div class="wrap"><a href="#region-01">AMAZONAS</a>
+<a href="#region-02">ANCASH</a>
+<a href="#region-03">APURIMAC</a>
+<a href="#region-04">AREQUIPA</a>
+<a href="#region-05">AYACUCHO</a>
+<a href="#region-06">CAJAMARCA</a>
+<a href="#region-07">CALLAO</a>
+<a href="#region-08">CUSCO</a>
+<a href="#region-09">HUANCAVELICA</a>
+<a href="#region-10">HUANUCO</a>
+<a href="#region-11">ICA</a>
+<a href="#region-12">JUNIN</a>
+<a href="#region-13">LA LIBERTAD</a>
+<a href="#region-14">LAMBAYEQUE</a>
+<a href="#region-15">LIMA</a>
+<a href="#region-16">LORETO</a>
+<a href="#region-17">MADRE DE DIOS</a>
+<a href="#region-18">MOQUEGUA</a>
+<a href="#region-19">PASCO</a>
+<a href="#region-20">PIURA</a>
+<a href="#region-21">PUNO</a>
+<a href="#region-22">SAN MARTIN</a>
+<a href="#region-23">TACNA</a>
+<a href="#region-24">TUMBES</a>
+<a href="#region-25">UCAYALI</a></div></nav>
+  <main class="wrap">
+    <section class="note"><h2>Como leer cada grafico</h2><p>Brecha ENDES menor es mejor. MEF mayor significa mayor inversion relativa por caso estimado. CSMC por 100k mayor significa mayor oferta comunitaria relativa. HIS DEP PAQ mayor significa mayor cobertura operativa del paquete terapeutico.</p><p>Estos graficos son descriptivos por region. No prueban causalidad por si solos.</p></section>
+<article class="region-card" id="region-01">
+  <h3>AMAZONAS</h3>
+  <p>Brecha ENDES 2015->2025: 91.8% -> 90.9%; HIS 2021->2025: 3.6% -> 28.7%; MEF 2025: S/ 280.3 por caso; CSMC 2025: 2.00 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/01-amazonas.png" alt="Grafico regional de AMAZONAS">
+</article>
+
+<article class="region-card" id="region-02">
+  <h3>ANCASH</h3>
+  <p>Brecha ENDES 2015->2025: 89.9% -> 90.8%; HIS 2021->2025: 4.2% -> 52.7%; MEF 2025: S/ 53.6 por caso; CSMC 2025: 1.11 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/02-ancash.png" alt="Grafico regional de ANCASH">
+</article>
+
+<article class="region-card" id="region-03">
+  <h3>APURIMAC</h3>
+  <p>Brecha ENDES 2015->2025: 94.4% -> 91.7%; HIS 2021->2025: 10.7% -> 54.2%; MEF 2025: S/ 161.8 por caso; CSMC 2025: 2.62 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/03-apurimac.png" alt="Grafico regional de APURIMAC">
+</article>
+
+<article class="region-card" id="region-04">
+  <h3>AREQUIPA</h3>
+  <p>Brecha ENDES 2015->2025: 76.5% -> 77.9%; HIS 2021->2025: 5.3% -> 21.6%; MEF 2025: S/ 164.8 por caso; CSMC 2025: 1.18 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/04-arequipa.png" alt="Grafico regional de AREQUIPA">
+</article>
+
+<article class="region-card" id="region-05">
+  <h3>AYACUCHO</h3>
+  <p>Brecha ENDES 2015->2025: 93.6% -> 86.5%; HIS 2021->2025: 3.8% -> 47.7%; MEF 2025: S/ 94.0 por caso; CSMC 2025: 1.68 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/05-ayacucho.png" alt="Grafico regional de AYACUCHO">
+</article>
+
+<article class="region-card" id="region-06">
+  <h3>CAJAMARCA</h3>
+  <p>Brecha ENDES 2015->2025: 90.0% -> 89.0%; HIS 2021->2025: 2.0% -> 28.1%; MEF 2025: S/ 62.7 por caso; CSMC 2025: 1.15 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/06-cajamarca.png" alt="Grafico regional de CAJAMARCA">
+</article>
+
+<article class="region-card" id="region-07">
+  <h3>CALLAO</h3>
+  <p>Brecha ENDES 2015->2025: 89.4% -> 87.7%; HIS 2021->2025: 0.6% -> 17.5%; MEF 2025: S/ 111.2 por caso; CSMC 2025: 0.62 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/07-callao.png" alt="Grafico regional de CALLAO">
+</article>
+
+<article class="region-card" id="region-08">
+  <h3>CUSCO</h3>
+  <p>Brecha ENDES 2015->2025: 92.5% -> 97.4%; HIS 2021->2025: 4.1% -> 30.4%; MEF 2025: S/ 87.0 por caso; CSMC 2025: 1.25 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/08-cusco.png" alt="Grafico regional de CUSCO">
+</article>
+
+<article class="region-card" id="region-09">
+  <h3>HUANCAVELICA</h3>
+  <p>Brecha ENDES 2015->2025: 93.2% -> 96.1%; HIS 2021->2025: 3.3% -> 47.5%; MEF 2025: S/ 192.8 por caso; CSMC 2025: 2.65 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/09-huancavelica.png" alt="Grafico regional de HUANCAVELICA">
+</article>
+
+<article class="region-card" id="region-10">
+  <h3>HUANUCO</h3>
+  <p>Brecha ENDES 2015->2025: 87.3% -> 87.2%; HIS 2021->2025: 2.4% -> 49.8%; MEF 2025: S/ 179.8 por caso; CSMC 2025: 1.70 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/10-huanuco.png" alt="Grafico regional de HUANUCO">
+</article>
+
+<article class="region-card" id="region-11">
+  <h3>ICA</h3>
+  <p>Brecha ENDES 2015->2025: 79.6% -> 81.0%; HIS 2021->2025: 4.5% -> 24.6%; MEF 2025: S/ 94.4 por caso; CSMC 2025: 1.13 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/11-ica.png" alt="Grafico regional de ICA">
+</article>
+
+<article class="region-card" id="region-12">
+  <h3>JUNIN</h3>
+  <p>Brecha ENDES 2015->2025: 90.8% -> 78.4%; HIS 2021->2025: 1.2% -> 33.2%; MEF 2025: S/ 105.2 por caso; CSMC 2025: 1.39 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/12-junin.png" alt="Grafico regional de JUNIN">
+</article>
+
+<article class="region-card" id="region-13">
+  <h3>LA LIBERTAD</h3>
+  <p>Brecha ENDES 2015->2025: 89.2% -> 83.6%; HIS 2021->2025: 0.9% -> 51.8%; MEF 2025: S/ 45.1 por caso; CSMC 2025: 0.99 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/13-la-libertad.png" alt="Grafico regional de LA LIBERTAD">
+</article>
+
+<article class="region-card" id="region-14">
+  <h3>LAMBAYEQUE</h3>
+  <p>Brecha ENDES 2015->2025: 91.7% -> 80.0%; HIS 2021->2025: 2.3% -> 25.6%; MEF 2025: S/ 94.1 por caso; CSMC 2025: 0.97 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/14-lambayeque.png" alt="Grafico regional de LAMBAYEQUE">
+</article>
+
+<article class="region-card" id="region-15">
+  <h3>LIMA</h3>
+  <p>Brecha ENDES 2015->2025: 89.0% -> 83.5%; HIS 2021->2025: 1.8% -> 36.6%; MEF 2025: S/ 94.7 por caso; CSMC 2025: 0.83 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/15-lima.png" alt="Grafico regional de LIMA">
+</article>
+
+<article class="region-card" id="region-16">
+  <h3>LORETO</h3>
+  <p>Brecha ENDES 2015->2025: 95.5% -> 83.5%; HIS 2021->2025: 2.3% -> 7.8%; MEF 2025: S/ 254.7 por caso; CSMC 2025: 1.26 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/16-loreto.png" alt="Grafico regional de LORETO">
+</article>
+
+<article class="region-card" id="region-17">
+  <h3>MADRE DE DIOS</h3>
+  <p>Brecha ENDES 2015->2025: 90.2% -> 83.1%; HIS 2021->2025: 1.2% -> 47.4%; MEF 2025: S/ 159.3 por caso; CSMC 2025: 1.30 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/17-madre-de-dios.png" alt="Grafico regional de MADRE DE DIOS">
+</article>
+
+<article class="region-card" id="region-18">
+  <h3>MOQUEGUA</h3>
+  <p>Brecha ENDES 2015->2025: 78.7% -> 81.1%; HIS 2021->2025: 0.0% -> 32.7%; MEF 2025: S/ 852.0 por caso; CSMC 2025: 3.06 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/18-moquegua.png" alt="Grafico regional de MOQUEGUA">
+</article>
+
+<article class="region-card" id="region-19">
+  <h3>PASCO</h3>
+  <p>Brecha ENDES 2015->2025: 79.2% -> 94.7%; HIS 2021->2025: 8.2% -> 31.1%; MEF 2025: S/ 249.8 por caso; CSMC 2025: 1.53 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/19-pasco.png" alt="Grafico regional de PASCO">
+</article>
+
+<article class="region-card" id="region-20">
+  <h3>PIURA</h3>
+  <p>Brecha ENDES 2015->2025: 88.9% -> 72.3%; HIS 2021->2025: 17.5% -> 42.7%; MEF 2025: S/ 451.6 por caso; CSMC 2025: 1.04 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/20-piura.png" alt="Grafico regional de PIURA">
+</article>
+
+<article class="region-card" id="region-21">
+  <h3>PUNO</h3>
+  <p>Brecha ENDES 2015->2025: 97.8% -> 91.3%; HIS 2021->2025: 8.4% -> 39.4%; MEF 2025: S/ 44.0 por caso; CSMC 2025: 1.79 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/21-puno.png" alt="Grafico regional de PUNO">
+</article>
+
+<article class="region-card" id="region-22">
+  <h3>SAN MARTIN</h3>
+  <p>Brecha ENDES 2015->2025: 96.5% -> 87.8%; HIS 2021->2025: 6.2% -> 20.9%; MEF 2025: S/ 62.1 por caso; CSMC 2025: 1.17 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/22-san-martin.png" alt="Grafico regional de SAN MARTIN">
+</article>
+
+<article class="region-card" id="region-23">
+  <h3>TACNA</h3>
+  <p>Brecha ENDES 2015->2025: 96.7% -> 89.1%; HIS 2021->2025: 9.5% -> 60.0%; MEF 2025: S/ 395.9 por caso; CSMC 2025: 1.54 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/23-tacna.png" alt="Grafico regional de TACNA">
+</article>
+
+<article class="region-card" id="region-24">
+  <h3>TUMBES</h3>
+  <p>Brecha ENDES 2015->2025: 96.7% -> 92.4%; HIS 2021->2025: 10.2% -> 40.0%; MEF 2025: S/ 296.2 por caso; CSMC 2025: 1.46 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/24-tumbes.png" alt="Grafico regional de TUMBES">
+</article>
+
+<article class="region-card" id="region-25">
+  <h3>UCAYALI</h3>
+  <p>Brecha ENDES 2015->2025: 88.2% -> 77.5%; HIS 2021->2025: 0.4% -> 62.2%; MEF 2025: S/ 588.2 por caso; CSMC 2025: 1.33 por 100k.</p>
+  <img src="data/diagnostics/figures/regional_atlas/25-ucayali.png" alt="Grafico regional de UCAYALI">
+</article>
+  </main>
+</body>
+</html>
+
